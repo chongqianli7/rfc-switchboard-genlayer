@@ -1,0 +1,6 @@
+✓ Lint passed (3 checks)
+✓ Validation passed
+  Contract: Switchboard
+  Methods: 6 (3 view, 3 write)
+  ℹ py-genlayer: a newer runner is available (1zr6nqk597d97kg0dyxg0shhrykx5v02zjgnyrajapy4wlqvfvwh). See https://github.com/genlayerlabs/genvm/releases for changes.
+f37a78aa90b1e74edfb442748d0a02199cd150479eedbb8c8de78bf74b4fe7f4  contracts/switchboard.py
