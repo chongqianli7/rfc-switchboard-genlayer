@@ -7,7 +7,6 @@ const el=(tag,text='',className)=>Object.assign(document.createElement(tag),{tex
 const link=(label,href)=>Object.assign(el('a',label),{href,target:'_blank',rel:'noopener'})
 const button=(label,action)=>Object.assign(el('button',label),{type:'button',onclick:action})
 let demo
-const testWallets=[]
 const providers=new Map()
 const receipts=new Map()
 const reasons={
@@ -82,21 +81,7 @@ function walletDialog(){
   if(!providers.size)area.append(el('p','Connect a MetaMask, OKX Wallet or other compatible wallet extension.'))
   if(wallet?.provider&&wallet.network!==chain.id)actions.append(button('Switch to Stable Studionet',()=>safe(switchNetwork)))
   if(wallet)actions.append(button('Disconnect',()=>safe(async()=>{await choose(null);$('wallet').close()})))
-  if(demo){
-    actions.append(el('h4','Demo / Test Wallet'))
-    actions.append(button('Create test wallet',()=>safe(async()=>{
-      const account=demo.createAccount()
-      const entry={mode:'Test wallet '+(testWallets.length+1),address:account.address,account}
-      testWallets.push(entry);await choose(entry);$('wallet').close()
-    })))
-    for(const entry of testWallets)actions.append(button(entry.mode,()=>safe(async()=>{await choose(entry);$('wallet').close()})))
-    if(wallet?.account)actions.append(button('Fund active test wallet',()=>safe(async()=>{
-      await demo.fund(wallet.address);await updateIdentity();display('Test faucet request completed.')
-    })))
-    actions.append(button('Reset test wallets',()=>safe(async()=>{
-      testWallets.length=0;if(wallet?.account)await choose(null);walletDialog()
-    })))
-  }
+  demo?.renderWalletControls({actions, wallet, choose, updateIdentity, walletDialog, display, safe, button, el, close:()=>$('wallet').close()})
 }
 async function switchNetwork(){
   const provider=wallet.provider

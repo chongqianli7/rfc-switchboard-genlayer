@@ -1,0 +1,63 @@
+{
+  "address": "0x70Eac47E67845216f446E31d463B4dB1270Ee6fF",
+  "signing": "Browser Demo accounts",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 1000,
+      "readOnly": true,
+      "overflow": false,
+      "formalWalletEntry": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "readOnly": true,
+      "overflow": false,
+      "formalWalletEntry": true
+    }
+  ],
+  "transactions": {
+    "open": {
+      "hash": "0xa6d6e0b8a191432def4af85555584ee4ad5f333ba04252fa16ed0c717f6a5cda",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "consensus": "MAJORITY_AGREE",
+      "reason": null
+    },
+    "proposal": {
+      "hash": "0x375be2edcef6cde14b54c3914c262331362447b7e4db96e19666bd5ac45c36fd",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "consensus": "MAJORITY_AGREE",
+      "reason": null
+    },
+    "apply": {
+      "hash": "0x8868097c33e0662178f05bd989bb80bde225688deb196cf342e61a1ff09f0deb",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "consensus": "MAJORITY_AGREE",
+      "reason": null
+    }
+  },
+  "state": {
+    "ticket": {
+      "lane": "0xbdd6ae8892b208fff7e88db0502b135cf5849117/browser-http",
+      "previous": 7231,
+      "base": 0,
+      "candidate": 9110,
+      "status": "APPLIED",
+      "reason": "OBSOLETES"
+    },
+    "lane": {
+      "owner": "0xbdd6ae8892b208fff7e88db0502b135cf5849117",
+      "reviewer": "0x9de5baefcd1672b457eb6b058e06500ff6275ca8",
+      "name": "browser-http",
+      "current": 9110,
+      "revision": 1
+    }
+  },
+  "owner": "0xbdd6ae8892b208fff7e88db0502b135cf5849117",
+  "reviewer": "0x9de5baefcd1672b457eb6b058e06500ff6275ca8",
+  "id": "5"
+}

@@ -1,0 +1,15 @@
+{
+  "address": "0x70Eac47E67845216f446E31d463B4dB1270Ee6fF",
+  "owner": "0x33237c12041f47d65e400631bc51562f1319b41c",
+  "reviewer": "0xbcf33b95937aa50422ac9f6d9661291f519c3915",
+  "issue": "The first harness captured the preceding open receipt while the proposal was pending. This run provides only the independently matched lane-opening receipt. No proposal receipt is attributed here.",
+  "transactions": {
+    "open": {
+      "hash": "0x06f48268d0e428c65b3111ced81dacd8d9052e67914315308d9f9d277cba2085",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "consensus": "MAJORITY_AGREE",
+      "reason": null
+    }
+  }
+}

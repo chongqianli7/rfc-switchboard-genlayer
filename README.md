@@ -29,3 +29,5 @@ Production output is `dist/`. Wallet discovery prefers EIP-6963 and falls back t
 `node scripts/live.mjs evidence/fresh-script.json` deploys a new contract and exercises the scripted workflow with temporary wallets. It writes a deployment config on success. The browser runner `node scripts/browser.mjs evidence/fresh-browser.json` uses separate production and demo servers, defaulting to ports 4173 and 4174 respectively, and a Chromium binary supplied via `SWITCHBOARD_CHROME` or `SWITCHBOARD_CHROME_CHANNEL`.
 
 [Script transactions and readbacks](evidence/script.json) · [Official GenVM lint](evidence/lint.txt)
+
+See [acceptance evidence](evidence/README.md) for the live browser workflow, release/hold examples, timeout rehearsal, and desktop and mobile-width captures.
