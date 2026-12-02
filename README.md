@@ -15,7 +15,7 @@ A lane is keyed by lowercase maintainer address and lane name. Its initial refer
 
 ## Development and verification
 
-Requires Node.js 22+, Python 3 and Stable Studionet 61999. SDK dependencies are pinned.
+Requires Node.js 22+, Python 3 and Stable Studionet 61999. SDK dependencies are pinned. The transitive `ws` package, brought in by `genlayer-js → viem` and shared with `isows`, is locked through an npm override to 8.23.1. The maintainer advisory [GHSA-37g9-w4hg-h9qr](https://github.com/websockets/ws/security/advisories/GHSA-37g9-w4hg-h9qr) identifies 8.23.0 as the first patched 8.x release. Check the installed resolution with `npm ls ws` and the active advisories with `npm audit`.
 
 ```sh
 npm ci

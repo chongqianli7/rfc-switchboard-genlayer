@@ -8,17 +8,19 @@ assert.equal(config.address,e.address)
 const source=fs.readFileSync('contracts/switchboard.py')
 assert.equal(createHash('sha256').update(source).digest('hex'),e.sourceSha256)
 const deploy=await client.getTransaction({hash:config.hash})
+assert.equal(config.hash,e.transactions.deploy.hash)
+assert.equal(deploy.data.contract_address.toLowerCase(),config.address.toLowerCase())
 const data=deploy.data.contract_code
 assert([Buffer.from(data,'base64'),Buffer.from(data),Buffer.from(data.replace(/^0x/,''),'hex')].some(b=>b.equals(source)))
-for(const filename of ['evidence/script.json','evidence/browser.json']){
+for(const filename of ['evidence/script.json','evidence/browser.json','evidence/browser-rehearsal.json']){
   if(!fs.existsSync(filename))continue
   const record=JSON.parse(fs.readFileSync(filename))
   assert.equal(record.address,config.address)
-  for(const [name,{hash,status,execution,consensus}] of Object.entries(record.transactions)){
+  for(const [name,{hash,status,execution,consensus,reason}] of Object.entries(record.transactions)){
     assert.equal(status,'FINALIZED')
     const live=outcome(await client.getTransaction({hash}))
-    assert.deepEqual([live.status,live.execution,live.consensus],[status,execution,consensus])
-    console.log(filename,name,status,execution,consensus,hash)
+    assert.deepEqual([live.status,live.execution,live.consensus,live.reason],[status,execution,consensus,reason??null])
+    console.log([filename,name,status,execution,consensus,hash,live.reason].filter(Boolean).join(' '))
   }
   if(record.id){
     assert.deepEqual(JSON.parse(await read(e.address,'ticket',[BigInt(record.id)])),record.state.ticket)
@@ -27,4 +29,5 @@ for(const filename of ['evidence/script.json','evidence/browser.json']){
 }
 for(const id of [1n,2n,3n])assert.deepEqual(JSON.parse(await read(e.address,'ticket',[id])),e.state[id])
 for(const name of ['http-semantics','header-registry'])assert.deepEqual(JSON.parse(await read(e.address,'lane',[e.owner+'/'+name])),e.state[name])
+console.log('Deployment',config.address,config.hash)
 console.log('Deployment bytes, finalized transaction receipts and latest-final state verified.')
